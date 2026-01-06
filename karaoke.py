@@ -26,7 +26,7 @@ class Karaoke:
         self.TAXA = 44100
         self.p = None
         self.fluxo = None
-        self.limite = 6 # Tolerância de erro em Hertz
+        self.limite = 8 # Tolerância de erro em Hertz
         self.rodando = False
         self.lista_nota = [] # Lista com os erros e acertos das notas capturadas
         self.stopped = threading.Event()
@@ -128,7 +128,8 @@ class Karaoke:
             format=pyaudio.paInt16, 
             channels=1, 
             rate=self.TAXA, 
-            input=True, 
+            input=True,
+            input_device_index=1,
             frames_per_buffer=self.TAMANHO_BLOCO
             )
 

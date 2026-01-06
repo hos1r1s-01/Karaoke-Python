@@ -39,7 +39,7 @@ class Video_Player:
         
         self.create_widgets()
 
-        os.system("pactl load-module module-loopback latency_msec=1 source=1 sink=1") # o retorno de áudio é ativado
+        #os.system("pactl load-module module-loopback latency_msec=1 source=1 sink=1") # o retorno de áudio é ativado
 
         self.play()
 
@@ -145,7 +145,7 @@ class Video_Player:
         # Entrada: None --> O próprio objeto instanciado
         # Saída: None --> A tela é redirecionada e os widgets são destruídos
 
-        os.system("pactl unload-module module-loopback") #o retorno de áudio é encerrado
+        #os.system("pactl unload-module module-loopback") #o retorno de áudio é encerrado
         self.media_canvas.destroy()
         self.control_buttons_frame.destroy()
         self.funcao(self.arg1)
